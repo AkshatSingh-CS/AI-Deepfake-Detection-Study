@@ -120,10 +120,14 @@ Self-attention mechanisms capture **global patterns** across an entire image, un
 
 ## 📁 Repository Structure
 
+The present repository contains the study README, license, and a small executable evaluation example with tests. The larger research layout below is a **planned structure**; the notebooks, training scripts, datasets, model weights and results shown here are not currently checked in.
+
 ```
 AI-Deepfake-Detection-Study/
 │
 ├── README.md
+├── examples/binary_metrics.py    # Runnable synthetic metrics example
+├── tests/test_binary_metrics.py # Unit tests for the example
 │
 ├── datasets/
 │   └── download_scripts/          # Scripts to fetch dataset subsets
@@ -164,57 +168,28 @@ AI-Deepfake-Detection-Study/
 
 ## ⚙️ Installation & Setup
 
-### Prerequisites
+### Run the current evaluation example
 
-- Python 3.8+
-- GPU recommended (Google Colab free tier is sufficient to start)
-
-### 1. Clone the Repository
+Python 3.8+ is sufficient; no third-party packages, datasets, credentials, or GPU are required.
 
 ```bash
-git clone https://github.com/<your-username>/AI-Deepfake-Detection-Study.git
+git clone https://github.com/AkshatSingh-CS/AI-Deepfake-Detection-Study.git
 cd AI-Deepfake-Detection-Study
+python examples/binary_metrics.py
+python -m unittest discover -s tests
 ```
 
-### 2. Install Dependencies
+The example uses six invented real/fake labels and scores to calculate the confusion matrix, accuracy, precision, recall, F1 and false-positive rate at a threshold of 0.5. It is a metrics demonstration, not a trained deepfake detector or a benchmark result. Undefined ratios are printed as JSON null.
 
-```bash
-pip install -r requirements.txt
-```
+### Planned model workflow
 
-**Core libraries used:**
-
-```txt
-tensorflow>=2.10
-torch>=2.0
-opencv-python
-dlib
-face-recognition
-numpy
-pandas
-matplotlib
-seaborn
-scikit-learn
-moviepy
-ffmpeg-python
-jupyter
-```
-
-### 3. Download a Dataset
-
-Follow the instructions in [`datasets/download_scripts/`](datasets/download_scripts/) to obtain a subset of FaceForensics++ or Celeb-DF. Access requires registration with the dataset providers.
-
-### 4. Run Preprocessing
-
-```bash
-python src/utils.py --extract-faces --input datasets/raw/ --output datasets/faces/
-```
-
-Or open `notebooks/01_data_preprocessing.ipynb` in Jupyter/Colab for a guided walkthrough.
+Once preprocessing and training code are added, document the tested Python version, exact dependencies, authorized dataset acquisition and preprocessing commands. The planned workflow uses libraries such as TensorFlow/PyTorch, OpenCV, NumPy and scikit-learn; there is no checked-in requirements file for these yet. Dataset providers' access conditions must be respected.
 
 ---
 
 ## 🗺️ Project Roadmap
+
+The historical progress checklist reflects project planning; completed stages are not independently reproducible from the currently committed files. A checked-in synthetic metrics example is now available, but it does not establish trained model performance.
 
 - [x] **Phase 1 — Setup & Data Collection**
   - Environment setup, library installation
@@ -265,6 +240,8 @@ Or open `notebooks/01_data_preprocessing.ipynb` in Jupyter/Colab for a guided wa
 | **Confusion Matrix** | Full breakdown of TP, TN, FP, FN counts |
 
 > Primary metric used in literature: **ROC AUC**. Reported alongside Accuracy and F1-Score for completeness.
+
+For reproducible evaluation, define fake media as the positive class. Select the decision threshold on validation data only, then freeze it before evaluating held-out test data. When frames are extracted from a video, keep all frames from that source in the same split to avoid leakage; where relevant, separate identities and manipulation sources as well. Report frame-level and video-level results separately. The [synthetic metrics example](examples/binary_metrics.py) demonstrates threshold-dependent metrics only; it does not estimate ROC AUC or EER.
 
 ---
 
