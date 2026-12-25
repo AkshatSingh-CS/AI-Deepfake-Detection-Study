@@ -1,3 +1,4 @@
+import csv
 import io
 import unittest
 
@@ -43,6 +44,17 @@ class SplitManifestTests(unittest.TestCase):
         ):
             with self.subTest(row=row), self.assertRaises(ValueError):
                 audit_manifest(io.StringIO(HEADER + VALID + row))
+
+    def test_malformed_quoted_fields_are_rejected(self):
+        for row in ('"r4"x,g4,test,real\n', 'r4,"g4"oops,test,real\n'):
+            with self.subTest(row=row), self.assertRaises(csv.Error):
+                audit_manifest(io.StringIO(HEADER + VALID + row))
+
+    def test_valid_quoted_fields_are_supported(self):
+        counts = audit_manifest(io.StringIO(
+            HEADER + VALID + '"r,4","g""4",test,real\n'
+        ))
+        self.assertEqual(counts["test"], {"real": 2, "fake": 1})
 
     def test_invalid_header_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "Expected columns"):

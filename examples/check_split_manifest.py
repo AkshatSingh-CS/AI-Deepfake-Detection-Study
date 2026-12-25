@@ -14,8 +14,8 @@ FIELDS = ("sample_id", "source_group", "split", "label")
 
 
 def audit_manifest(stream: TextIO) -> dict:
-    """Return per-split class counts; raise ValueError if the manifest is invalid."""
-    reader = csv.DictReader(stream)
+    """Return counts; raise ValueError for invalid rows or csv.Error for malformed CSV."""
+    reader = csv.DictReader(stream, strict=True)
     if reader.fieldnames != list(FIELDS):
         raise ValueError("Expected columns: " + ",".join(FIELDS))
 
