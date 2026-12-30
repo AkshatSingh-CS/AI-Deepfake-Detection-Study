@@ -270,6 +270,8 @@ Or open `notebooks/01_data_preprocessing.ipynb` in Jupyter/Colab for a guided wa
 
 ## ⚠️ Challenges & Limitations
 
+See the [worked base-rate example](research/base_rate_example.md) for how fake prevalence affects alert precision and review volume at a fixed threshold.
+
 | Challenge | Description |
 |---|---|
 | **Generalization (Domain Gap)** | Models trained on one dataset may fail on new deepfake types |
